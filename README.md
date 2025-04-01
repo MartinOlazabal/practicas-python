@@ -1,4 +1,3 @@
-# Program that Encryp a text and Decrypts the key sentence
 # 🃏 Black Jack Game
 
 Bienvenido al repositorio de **Black Jack**, un juego clásico de cartas desarrollado en Python. Pon a prueba tu estrategia y suerte mientras intentas vencer al crupier sin pasarte de 21. 
