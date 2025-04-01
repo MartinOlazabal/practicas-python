@@ -1,42 +1,110 @@
-from art import  logo
-# TODO-1: Import and print the logo from art.py when the program starts.
+import random
+stages = [r'''
+  +---+
+  |   |
+  O   |
+ /|\  |
+ / \  |
+      |
+=========
+''', r'''
+  +---+
+  |   |
+  O   |
+ /|\  |
+ /    |
+      |
+=========
+''', r'''
+  +---+
+  |   |
+  O   |
+ /|\  |
+      |
+      |
+=========
+''', '''
+  +---+
+  |   |
+  O   |
+ /|   |
+      |
+      |
+=========''', '''
+  +---+
+  |   |
+  O   |
+  |   |
+      |
+      |
+=========
+''', '''
+  +---+
+  |   |
+  O   |
+      |
+      |
+      |
+=========
+''', '''
+  +---+
+  |   |
+      |
+      |
+      |
+      |
+=========
+''']
+word_list = [
+    "apple", "banana", "grape", "orange", "melon", "berry", "mango", "peach",
+    "cherry", "kiwi", "pear", "plum", "lemon", "lime", "olive", "papaya",
+    "guava", "fig", "date", "coconut", "apricot", "durian", "lychee", "quince",
+    "tomato", "onion", "garlic", "ginger", "celery", "spinach", "carrot",
+    "radish", "turnip", "beet", "potato", "pepper", "chili", "parsley",
+    "thyme", "basil", "mint", "sage", "tulip"
+]
 
-alphabet = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z']
-numbers_list = ['0','1','2','3','4','5','6','7','8','9']
-special_characters = [' ', '!', '"', '#', '$', '%', '&', "'", '(', ')', '*', '+', ',', '-', '.', '/', ':', ';', '<', '=', '>', '?', '@', '[',']', '^', '_', '', '{', '|', '}', '~']
-# TODO-2: What happens if the user enters a number/symbol/space?
-restart = 'yes'
-while restart.lower() == 'yes':
+chosen_word = random.choice(word_list)
 
-    def caesar(original_text, shift_amount, encode_or_decode):
-        output_text = ""
-        if encode_or_decode == "decode":
-            shift_amount *= -1
-        for letter in original_text:
-            if letter in alphabet:
-                shifted_position = alphabet.index(letter) + shift_amount
-                shifted_position %= len(alphabet)
-                output_text += alphabet[shifted_position]
-            elif letter in numbers_list:
-                shifted_position = numbers_list.index(letter) + shift_amount
-                shifted_position %= len(numbers_list)
-                output_text += numbers_list[shifted_position]
-            elif letter in special_characters:
-                shifted_position = special_characters.index(letter) + shift_amount
-                shifted_position %= len(special_characters)
-                output_text += special_characters[shifted_position]
-            else:
-                output_text += letter
-        print(f"Here is the {encode_or_decode}d result: {output_text}")
+placeholder = ""
+word_length = len(chosen_word)
+for position in range(word_length):
+    placeholder += "_"
+print(placeholder)
+
+#TODO-1: - Use a while loop to let the user guess again.
+display = ""
+word = []
+for number in range(0,len(chosen_word)):
+    word.append('_')
+lives = 6
+guessed = ''
+print(f'You have {lives} lives')
+
+while display != chosen_word and lives > 0:
+    guess = input("Guess a letter: ").lower()
+    guessed += guess
+    counter = 0
+    if lives == 6:
+        print(stages[lives])
+#TODO-2: Change the for loop so that you keep the previous correct letters in display.
+    for letter in chosen_word:
+        if letter == guess:
+            word[counter] = guess
+            counter += 1
+        elif guess in chosen_word:
+            counter += 1
+    if guess not in chosen_word:
+        lives -= 1
+        print(stages[lives])
+    print(f'You have {lives} lives left')
+
+    display = "".join(word)
+    print(display)
+    print(f'You have already chosen this letters: {guessed}')
+if lives > 0:
+    print('You Win! the word was: ', display)
+else:
+    print('You are Dead')
 
 
-    # TODO-3: Can you figure out a way to restart the cipher program?
-    print(logo)
-    direction = input("Type 'encode' to encrypt, type 'decode' to decrypt:\n").lower()
-    text = input("Type your message:\n").lower()
-    shift = int(input("Type the shift number:\n"))
-
-
-
-    caesar(original_text=text, shift_amount=shift, encode_or_decode=direction)
-    restart = input("Type 'yes' if you want to go again. Otherwise, type 'no'")
