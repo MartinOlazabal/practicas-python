@@ -94,7 +94,6 @@ def hand_trigger():
             extra_card = random.choice(cards)
             total_machine += extra_card
             all_cards_cpu.append(extra_card)
-            print(f'Cpu cards: {all_cards_cpu}\nTotal: {total_machine}')
         # Decide quien gana
         if total_machine > 21:
             print('You Win!!!\n')
