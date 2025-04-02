@@ -4,7 +4,7 @@ print(logo)
 print(f'Welcome to Black Jack game!\n')
 
 # Creditos iniciales del usuario
-inicial_credits = 1000
+initial_credits = 1000
 # Inicializacion de la variable apuesta
 player_bet = 0
 # Primeras cartas de la mano
@@ -30,27 +30,30 @@ def bet_summ(amount):
                 and bet != str(possibles_bets[4])
         ):
             print('Incorrect Value')
-            bet_summ(amount)
+            return bet_summ(amount)
         else:
             bet_pot = int(bet)
             # Pregunta si tiene suficiente dinero para la apuesta determinada
             if amount - bet_pot < 0:
                 print('You dont have enough credits, choose other bet.\n')
-                bet_summ(amount)
+                return bet_summ(amount)
             else:
                 amount -= bet_pot
                 print(f'Your bet: {bet_pot}\nCredits: {amount}\n')
                 finish_bet = input('Deal/Bet ').lower()
                 print('\n'*2)
                 if finish_bet == 'bet':
-                    bet_summ(amount)
+                    return bet_summ(amount)
                 elif finish_bet == 'deal':
-                    return amount
+                    return int(amount)
                 elif finish_bet != 'bet' and finish_bet != 'deal':
                     print('Incorrect Value.')
                     amount += bet_pot
-                    bet_summ(amount)
-
+                    return bet_summ(amount)
+    else:
+        amount = 0
+        return amount
+        
 
 def hand_trigger():
     card_1_user = random.choice(cards)
@@ -150,16 +153,17 @@ def start_game(player_cash):
                 user_credit += dif_credits*2
                 player_cash = user_credit
                 print(f'Credits: {user_credit}')
-            elif result == 0:
+            elif result == 0 or result == 3:
                 player_cash = user_credit
                 print(f'Credits: {player_cash}')
-
+            print('Out of Credits.')
             end_game = finish_game(player_cash)
 
 
 
+
 # Activacion de las funciones en conjunto
-start_game(1000)
+start_game(initial_credits)
 
 
 
