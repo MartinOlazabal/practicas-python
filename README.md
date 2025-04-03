@@ -13,6 +13,8 @@ Proyecto-4/ - 🛰️ HangMan-Game
 
 Proyecto-5/ - 🎮 Password-Generator
 
+Proyecto-6/ - 📜 Recetario Automatico
+
 
 Cada carpeta contiene su propio README con detalles sobre el uso y configuración del proyecto.  
 
