@@ -1,42 +1,19 @@
-# 🐍 Python Projects Collection  
+# Prácticas de Python
 
-¡Bienvenido a mi repositorio de proyectos en Python! Aquí encontrarás una variedad de aplicaciones, scripts y herramientas que he desarrollado para distintos propósitos. Cada proyecto tiene su propio directorio con su documentación y código fuente.  
+Programas chicos que hice en 2025 mientras aprendía Python. Todos corren en la consola y no hay que instalar nada.
 
-## 📁 **Estructura del repositorio**  
-Proyecto-1/ - 🃏 Blackjack Game
+Cada uno está en su propia rama:
 
-Proyecto-2/ - 📊 Auction-Program
+- [Blackjack](../../tree/Black-Jack-Game): contra la máquina, con apuestas y 1000 créditos para empezar
+- [Subasta](../../tree/Auction-Program): se cargan las ofertas de a una y al final dice quién ganó
+- [Cifrado César](../../tree/Ecrypting-Program): encripta y desencripta un texto corriendo las letras
+- [Ahorcado](../../tree/HangMan-Game): seis vidas para adivinar una fruta, verdura o hierba en inglés
+- [Generador de contraseñas](../../tree/Password-Generator): elegís cuántas letras, símbolos y números
+- [Recetario](../../tree/Recetario-Automatico): recetas de masas, quedó sin terminar
 
-Proyecto-3/ - 🔗 Encrypting-Program
+Para probar uno, cloná el repo y cambiá de rama:
 
-Proyecto-4/ - 🛰️ HangMan-Game
-
-Proyecto-5/ - 🎮 Password-Generator
-
-Proyecto-6/ - 📜 Recetario Automatico
-
-
-Cada carpeta contiene su propio README con detalles sobre el uso y configuración del proyecto.  
-
-## ⚙️ **Requerimientos generales**  
-Para ejecutar la mayoría de los proyectos, asegúrate de tener instalado:  
-- Python 3.x  
-- Dependencias específicas (detalladas en cada proyecto)  
-
-Puedes instalar los paquetes generales con:  
-```bash
-pip install -r requirements.txt
-🚀 Cómo usar los proyectos
-Cada proyecto tiene su propia documentación con instrucciones de ejecución. Para explorar un proyecto específico:
-
-bash
-cd Proyecto-X  
-python main.py  
-🤝 Contribuciones y mejoras
-Si deseas contribuir o proponer mejoras, ¡eres bienvenido!
-
-Haz un fork del repositorio
-
-Crea una nueva rama (git checkout -b nueva-funcionalidad)
-
-Realiza tus cambios y abre un Pull Request
+```
+git checkout HangMan-Game
+python HangMan.py
+```
